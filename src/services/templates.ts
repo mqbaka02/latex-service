@@ -67,7 +67,7 @@ const buildMainSnippet= (sections: includedSectionsType, sessionId: string)=> {
     const sectionsMap= Object.entries(sections.includedSections) as unknown as [keyof includedSectionsType["includedSections"], boolean][]; //Forcing that conversion because I need the types
     // console.log(sections);
 
-    console.log("SECTIONS_MAP: ", sectionsMap);
+    // console.log("SECTIONS_MAP: ", sectionsMap);
     const SECTION_KEYS: (keyof includedSectionsType["includedSections"])[]= [
         "info",
         "skills",
@@ -84,7 +84,7 @@ const buildMainSnippet= (sections: includedSectionsType, sessionId: string)=> {
             snippet+= `
 \\input{${getWorkspaceDir()}/${sessionId}/${templateMappings[k].slice(1)}}
 `;
-            console.log("INCLUDING: ", k);
+            // console.log("INCLUDING: ", k);
             if (k=== "info"){
                 //Input summary after the info section
                 snippet+= `

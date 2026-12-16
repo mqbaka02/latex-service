@@ -11,10 +11,11 @@ export function authenticate(
 
     if (!secret || authorization!== `Bearer ${secret}`) {
 
-        console.log(secret);
-        console.log(process.env);
-        console.log(process.env.PORT);
-        console.log(authorization);
+        // console.log(secret);
+        // console.log(process.env.PORT);
+        // console.log(authorization);
+
+        console.log("========UNAUTHORIZED REQUEST========");
 
         return res.status(401).json({
             error: "Unauthorized",
