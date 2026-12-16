@@ -6,6 +6,7 @@ import compileLatex from "./routes/compile.js";
 import cors from "cors";
 import { authenticate } from "./middleware/authenticate.js";
 import getPdf from "./routes/getPdf.js";
+import cleanWorkspaces from "./routes/cleanWorkspaces.js";
 
 const app= express();
 const PORT= process.env.PORT|| 3001;
@@ -53,6 +54,25 @@ app.get("/resume/:sessionId", authenticate, async (req, res)=> {
         "Cache-Control": "no-store", //Supports updates
         "Content-Length": buffer.length,
     }).send(buffer);
+});
+
+app.post("/clean-up", authenticate, async (req, res)=> {
+    const body= req.body;
+    const activeSessions: string[]= body.activeSessions;
+    if (!activeSessions) {
+        res.status(400).json({error: "activeSessions is not a valid array."});
+        return;
+    }
+    if (activeSessions.length=== 0){
+        res.status(200).json({message: "Empty array provided. Nothing to be done."});
+    }
+    try{
+        const deletedIds= await cleanWorkspaces(activeSessions);
+        res.status(200).json({message: "Session workspaces have been deleted", deletedIds});
+    } catch(error) {
+        console.log("ERROR WHEN CLEANING WORKSPACE: ", error);
+        res.status(500).json({error});
+    }
 });
 
 app.listen(PORT, ()=> {
