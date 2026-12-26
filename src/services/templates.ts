@@ -134,7 +134,7 @@ const buildSkillsSnippet= (skillsets: singleSkillsetType[])=> {
     let snippetString= `
 
 %----------------------%
-\\sectionline{Compétences}
+\\sectionline{Skills}
 \\begin{itemize}
 `;
     skillsets.forEach(skillSet=> {
@@ -187,13 +187,13 @@ const buildEducationSnippet= (education: singleEducationType[])=> {
 
 %----------------------%
 \\begin{samepage}
-    \\sectionline{\\'Education}\\nopagebreak
+    \\sectionline{Education}\\nopagebreak
 
     `;
 
     education.forEach(educ=> {
         snippetString+= `
-    \\subsection*{\\textbf{${educ.degree}} -- \\textit{${educ.school}, ${educ.location}} \\hfill ${formatIsoDateToSrting(educ.date)}}
+    \\subsection*{\\textbf{${educ.degree}}  -- \\textit{${educ.school}, ${educ.location}} \\hfill ${formatIsoDateToSrting(educ.date)}}
 
         `;
     });
@@ -249,7 +249,7 @@ const buildReferencesSnippet= (references: singleReferenceType[])=> {
     let snippetString= `
 
 %----------------------%
-\\sectionline{R\\'eferences}
+\\sectionline{References}
 \\begin{itemize}
 
 `;
@@ -270,7 +270,7 @@ const buildExtraSnippets= (extras: singleExtraType[])=> {
     let snippetString= `
 
 %----------------------%
-\\sectionline{Autres}
+\\sectionline{Others}
 \\begin{itemize}
 
     `;
