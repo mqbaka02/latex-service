@@ -64,7 +64,7 @@ const buildMainSnippet= (sections: includedSectionsType, sessionId: string)=> {
 \\begin{document}
 `;
     // console.log("SECTIONS :", sections);
-    const sectionsMap= Object.entries(sections.includedSections) as unknown as [keyof includedSectionsType["includedSections"], boolean][]; //Forcing that conversion because I need the types
+    // const sectionsMap= Object.entries(sections.includedSections) as unknown as [keyof includedSectionsType["includedSections"], boolean][]; //Forcing that conversion because I need the types
     // console.log(sections);
 
     // console.log("SECTIONS_MAP: ", sectionsMap);
