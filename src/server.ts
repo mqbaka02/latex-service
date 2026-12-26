@@ -27,7 +27,7 @@ app.post("/compile", authenticate, async (req, res)=> {
     const body= req.body;
     const sessionId: string= body.sessionId;
     const resumeData: valuesType= body.data;
-    const templateId: templateIdentifierType= body.template?? "petrol";
+    const templateId: templateIdentifierType= body.template?? "default";
 
     try{
         await save(resumeData, sessionId, templateId);
