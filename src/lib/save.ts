@@ -1,19 +1,20 @@
+import { templateIdentifierType } from "../stringGenerators/getTemplate.js";
 import { valuesType } from "../types/data.js";
 import { createMainLatexFile, saveEducation, saveExperiences, saveExtras, saveInfo, saveLang, savePortfolio, saveReferences, saveSkills, saveSummary } from "./saveTemplates.js";
 
-export default async function save(data: valuesType, sessionId: string) {
+export default async function save(data: valuesType, sessionId: string, templateId?: templateIdentifierType) {
     
     try {
-        await createMainLatexFile(data, sessionId);
-        await saveInfo(data, sessionId);
-        await saveSummary(data.summary, sessionId);
-        await saveSkills(data.skillsets, sessionId);
-        await saveExperiences(data.experiences, sessionId);
-        await saveEducation(data.education, sessionId);
-        await saveLang(data.languages, sessionId);
-        await savePortfolio(data.portfolio, sessionId);
-        await saveReferences(data.references, sessionId);
-        await saveExtras(data.extras, sessionId);
+        await createMainLatexFile(data, sessionId, templateId);
+        await saveInfo(data, sessionId, templateId);
+        await saveSummary(data.summary, sessionId, templateId);
+        await saveSkills(data.skillsets, sessionId, templateId);
+        await saveExperiences(data.experiences, sessionId, templateId);
+        await saveEducation(data.education, sessionId, templateId);
+        await saveLang(data.languages, sessionId, templateId);
+        await savePortfolio(data.portfolio, sessionId, templateId);
+        await saveReferences(data.references, sessionId, templateId);
+        await saveExtras(data.extras, sessionId, templateId);
 
         return { success: true, message: "Info have been saved!" };
     } catch (error: any) {

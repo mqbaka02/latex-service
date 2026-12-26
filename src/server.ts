@@ -7,6 +7,7 @@ import cors from "cors";
 import { authenticate } from "./middleware/authenticate.js";
 import getPdf from "./routes/getPdf.js";
 import cleanWorkspaces from "./routes/cleanWorkspaces.js";
+import { templateIdentifierType } from "./stringGenerators/getTemplate.js";
 
 const app= express();
 const PORT= process.env.PORT|| 3001;
@@ -26,9 +27,10 @@ app.post("/compile", authenticate, async (req, res)=> {
     const body= req.body;
     const sessionId: string= body.sessionId;
     const resumeData: valuesType= body.data;
+    const templateId: templateIdentifierType= body.template?? "petrol";
 
     try{
-        await save(resumeData, sessionId);
+        await save(resumeData, sessionId, templateId);
         await compileLatex(sessionId);
 
         res.json({status: "ok", message: "Compilation successful!"});

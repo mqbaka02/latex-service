@@ -1,5 +1,5 @@
-import { infoType, singleSkillsetType, singleExperienceType, singleEducationType, langType, portfolioItemType, singleReferenceType, singleExtraType } from "../../types/data.js";
-import { formatIsoDateToSrting_, formatPhoneNumberForLatex_, ResumeTemplate } from "../ResumeTemplate.js";
+import { infoType, singleSkillsetType, singleExperienceType, singleEducationType, langType, portfolioItemType, singleReferenceType, singleExtraType } from "../types/data.js";
+import { formatIsoDateToSrting_, formatPhoneNumberForLatex_, ResumeTemplate } from "./ResumeTemplate.js";
 
 export class DefaultTemplate extends ResumeTemplate {
     buildPreamble(): string {
@@ -148,7 +148,7 @@ export class DefaultTemplate extends ResumeTemplate {
             start: `
 
 %----------------------%
-\\sectionline{Others}
+\\sectionline{Accomplishments}
 \\begin{itemize}
 
     `,
