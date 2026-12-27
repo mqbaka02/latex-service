@@ -8,6 +8,7 @@ import { authenticate } from "./middleware/authenticate.js";
 import getPdf from "./routes/getPdf.js";
 import cleanWorkspaces from "./routes/cleanWorkspaces.js";
 import { templateIdentifierType } from "./stringGenerators/getTemplate.js";
+import compressWorkDir from "./routes/compress.js";
 
 const app= express();
 const PORT= process.env.PORT|| 3001;
@@ -27,7 +28,7 @@ app.post("/compile", authenticate, async (req, res)=> {
     const body= req.body;
     const sessionId: string= body.sessionId;
     const resumeData: valuesType= body.data;
-    const templateId: templateIdentifierType= body.template?? "default";
+    const templateId: templateIdentifierType= body.templateId?? "default";
 
     try{
         await save(resumeData, sessionId, templateId);
@@ -36,6 +37,23 @@ app.post("/compile", authenticate, async (req, res)=> {
         res.json({status: "ok", message: "Compilation successful!"});
     }catch(error){
         console.log("COMPILATION OR SAVE ERROR: ", error);
+        res.json({status: "not ok", error: error});
+    }
+});
+
+app.post("/download-latex", authenticate, async (req, res)=> {
+    const body= req.body;
+    const sessionId: string= body.sessionId;
+
+    try {
+        //compress the files and send them as download response
+        const result= await compressWorkDir(sessionId);
+        if (result.path)
+            res.download(result.path);
+        else
+            throw new Error("Can't compress the file");
+    } catch (error) {
+        console.log("DOWNLOAD LATEX ERROR: ", error);
         res.json({status: "not ok", error: error});
     }
 });
