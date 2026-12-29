@@ -8,9 +8,13 @@ const execFileAsync= promisify(execFile);
 
 export default async function compileLatex(sessionId: string) {
 
+    console.log("COMPILING...");
+    console.log("RECEIVED SESSION ID:", sessionId);
+    
     if (!sessionId) return {success: false, message: "No session ID!"};
     
     const outputDir= path.resolve(process.cwd(), `${getWorkspaceDir()}/${sessionId}/latex_output`);
+    console.log("OUTPUT DIR: ", outputDir);
     try{
         await fs.mkdir(outputDir, {recursive: true});
 

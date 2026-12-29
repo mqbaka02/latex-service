@@ -9,6 +9,10 @@ export default async function cleanWorkspaces(activeSessionIds: string[]) {
 
     const entries= await fs.readdir(workspaceDir, {withFileTypes: true});
 
+    console.log("CLEANING WORKSPACES...");
+    console.log("ALL WORKSPACES: ", entries);
+    console.log("RECEIVED ACTIVE SESSION IDs: ", activeSessionIds);
+
     const deletedIds= [];
 
     for (const entry of entries) {
